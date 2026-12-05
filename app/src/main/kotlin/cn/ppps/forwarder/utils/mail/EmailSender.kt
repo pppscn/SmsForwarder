@@ -3,6 +3,7 @@ package cn.ppps.forwarder.utils.mail
 import android.text.Html
 import android.text.Spanned
 import cn.ppps.forwarder.utils.Log
+import cn.ppps.forwarder.utils.SettingUtils
 import com.sun.mail.util.MailSSLSocketFactory
 import jakarta.mail.Authenticator
 import jakarta.mail.PasswordAuthentication
@@ -61,6 +62,12 @@ class EmailSender(
         put("mail.smtp.port", port)
         // 设置是否需要身份验证
         put("mail.smtp.auth", "true")
+        // 避免弱网或连接冷启动时 Transport.send() 无限等待。
+        // 连接超时保留 3 个请求超时周期，读写超时保留 6 个周期。
+        val requestTimeoutSeconds = SettingUtils.requestTimeout.coerceAtLeast(1)
+        put("mail.smtp.connectiontimeout", (requestTimeoutSeconds * 3_000L).toString())
+        put("mail.smtp.timeout", (requestTimeoutSeconds * 6_000L).toString())
+        put("mail.smtp.writetimeout", (requestTimeoutSeconds * 6_000L).toString())
         // 设置是否启用 SSL 连接
         if (openSSL) {
             put("mail.smtp.ssl.enable", "true")
