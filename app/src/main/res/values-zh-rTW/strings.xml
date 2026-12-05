@@ -246,7 +246,8 @@
     <string name="invalid_apiToken_or_chatId">機器人的ApiToken 和 被通知人的ChatId 都不能為空</string>
     <string name="invalid_host_or_port">已開啟代理，主機名和端口號都不能為空</string>
     <string name="invalid_username_or_password">已開啟身份驗證，用戶和密碼不能同時為空</string>
-    <string name="invalid_sendkey">Server醬·Turbo版的 SendKey 不能為空</string>
+    <string name="invalid_sendkey">Server醬的 SendKey 不能為空</string>
+    <string name="invalid_sendkey_format">Server醬的 SendKey 格式不正確</string>
     <string name="invalid_channel">最多兩個通道，多個通道值用縱線|隔開</string>
     <string name="invalid_openid">多個 openid 用 , 隔開</string>
     <string name="invalid_customize_api">自定義API地址 不是有效URL</string>
@@ -316,6 +317,7 @@
     <string name="customize_api_tips">Tip：通過反向代理(proxy_pass)繞過IP白名單限制</string>
     <string name="specified_member_tips2">Tip：接收用戶的userid，每次最多傳20個（用‘|’分隔）</string>
     <string name="server_chan_send_key">SendKey</string>
+    <string name="server_chan_send_key_hint">支持 Turbo (SCT...)、Server醬³ (sctp...)、Max (scx-...)</string>
     <string name="server_chan_channel">消息通道</string>
     <string name="server_chan_channel_tips">提示：動態指定，支持最多兩個通道，用縱線|隔開</string>
     <string name="server_chan_channel_hint">選填，例如發送服務號和企業微信應用，则填 9|66</string>
@@ -473,7 +475,7 @@
     <string name="webhook">Webhook</string>
     <string name="wework_robot">企微群機器人</string>
     <string name="wework_agent">企微應用消息</string>
-    <string name="server_chan">Server醬·Turbo版</string>
+    <string name="server_chan">Server醬</string>
     <string name="telegram">Telegram機器人</string>
     <string name="sms_menu">手機簡訊</string>
     <string name="feishu">飛書群機器人</string>
