@@ -246,6 +246,7 @@
     <string name="invalid_host_or_port">The proxy is enabled, the host name and port number cannot be empty</string>
     <string name="invalid_username_or_password">Authentication is enabled, user and password cannot be empty at the same time</string>
     <string name="invalid_sendkey">SendKey cannot be empty</string>
+    <string name="invalid_sendkey_format">Invalid ServerChan SendKey format</string>
     <string name="invalid_channel">Up to two channels, multiple channel values separated by a vertical bar |</string>
     <string name="invalid_openid">Multiple openids are separated by ,</string>
     <string name="invalid_customize_api">Customize API is invalid</string>
@@ -315,6 +316,7 @@
     <string name="customize_api_tips">Tip: Bypass IP whitelist restrictions using reverse proxy (proxy_pass).</string>
     <string name="specified_member_tips2">Tip: The userid of the user who receives the message, up to 20 at a time (separated by \'|\')</string>
     <string name="server_chan_send_key">SendKey</string>
+    <string name="server_chan_send_key_hint">Supports Turbo (SCT...), ServerChan³ (sctp...), Max (scx-...)</string>
     <string name="server_chan_channel">Message Channel</string>
     <string name="server_chan_channel_tips">Tip: Dynamically specified, supports up to two channels, separated by a vertical bar |</string>
     <string name="server_chan_channel_hint">Opt., e.g. to send service number and enterprise WeChat application, then fill in 9|66</string>

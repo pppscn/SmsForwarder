@@ -65,6 +65,7 @@
                     android:id="@+id/et_sendKey"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:hint="@string/server_chan_send_key_hint"
                     android:singleLine="true"
                     app:met_passWordButton="true" />
 

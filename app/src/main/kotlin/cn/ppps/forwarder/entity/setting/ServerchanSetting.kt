@@ -7,4 +7,9 @@ data class ServerchanSetting(
     var channel: String = "",
     var openid: String = "",
     var titleTemplate: String = "",
-) : Serializable
+) : Serializable {
+    override fun toString(): String {
+        val maskedSendKey = if (sendKey.isEmpty()) "" else "***"
+        return "ServerchanSetting(sendKey=$maskedSendKey, channel=$channel, openid=$openid, titleTemplate=$titleTemplate)"
+    }
+}
