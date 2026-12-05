@@ -39,7 +39,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import java.util.Date
 
-@Page(name = "Server酱·Turbo")
+@Page(name = "Server酱")
 @Suppress("PrivatePropertyName")
 class ServerchanFragment : BaseFragment<FragmentSendersServerchanBinding?>(), View.OnClickListener {
 
@@ -183,7 +183,7 @@ class ServerchanFragment : BaseFragment<FragmentSendersServerchanBinding?>(), Vi
                     val settingVo = checkSetting()
                     if (isClone) senderId = 0
                     val senderNew = Sender(senderId, senderType, name, Gson().toJson(settingVo), status)
-                    Log.d(TAG, senderNew.toString())
+                    Log.d(TAG, "save sender: id=$senderId, type=$senderType, name=$name, status=$status, setting=$settingVo")
 
                     viewModel.insertOrUpdate(senderNew)
                     XToastUtils.success(R.string.tipSaveSuccess)
@@ -202,6 +202,11 @@ class ServerchanFragment : BaseFragment<FragmentSendersServerchanBinding?>(), Vi
         val sendKey = binding!!.etSendKey.text.toString().trim()
         if (TextUtils.isEmpty(sendKey)) {
             throw Exception(getString(R.string.invalid_sendkey))
+        }
+        try {
+            ServerchanUtils.buildRequestUrl(sendKey)
+        } catch (e: IllegalArgumentException) {
+            throw Exception(getString(R.string.invalid_sendkey_format))
         }
         val channel = binding!!.etChannel.text.toString().trim()
         if (!TextUtils.isEmpty(channel)) {
