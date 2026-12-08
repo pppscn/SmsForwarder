@@ -1,6 +1,6 @@
 {
   "repository": "pppscn/SmsForwarder",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "points": [
     {
       "date": "2021-02-13",
@@ -8237,6 +8237,10 @@
     {
       "date": "2026-12-07",
       "stars": 29306
+    },
+    {
+      "date": "2026-12-08",
+      "stars": 29342
     }
   ]
 }
