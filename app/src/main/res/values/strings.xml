@@ -236,6 +236,7 @@
     <string name="phone_number">手机号</string>
     <string name="call_type">通话类型</string>
     <string name="package_name">APP包名</string>
+    <string name="mms_received">收到彩信</string>
     <string name="sms_content">短信内容</string>
     <string name="inform_content">通知内容</string>
     <string name="multiple_matches">多重匹配</string>

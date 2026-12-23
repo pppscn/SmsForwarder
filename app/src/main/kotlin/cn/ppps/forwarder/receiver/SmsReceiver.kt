@@ -4,11 +4,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
+import android.text.format.Formatter
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.google.gson.Gson
 import cn.ppps.forwarder.App
+import cn.ppps.forwarder.R
 import cn.ppps.forwarder.entity.MsgInfo
 import cn.ppps.forwarder.utils.Log
 import cn.ppps.forwarder.utils.PhoneUtils
@@ -24,8 +26,6 @@ import java.util.Date
 class SmsReceiver : BroadcastReceiver() {
 
     private var TAG = SmsReceiver::class.java.simpleName
-    private var from = ""
-    private var msg = ""
 
     override fun onReceive(context: Context, intent: Intent) {
         try {
@@ -39,33 +39,27 @@ class SmsReceiver : BroadcastReceiver() {
                 && intent.action != Telephony.Sms.Intents.WAP_PUSH_DELIVER_ACTION
             ) return
 
+            var from = ""
+            var msg = ""
             if (intent.action == Telephony.Sms.Intents.WAP_PUSH_RECEIVED_ACTION || intent.action == Telephony.Sms.Intents.WAP_PUSH_DELIVER_ACTION) {
-                val contentType = intent.type
-                if (contentType == "application/vnd.wap.mms-message") {
-                    val pduType = intent.getStringExtra("transactionId")
-                    if ("mms" == pduType) {
-                        val data = intent.getByteArrayExtra("data")
-                        if (data != null) {
-                            // 处理收到的 MMS 数据
-                            handleMmsData(context, data)
-                        }
-                    }
+                if (intent.type != "application/vnd.wap.mms-message") return
+                val data = intent.getByteArrayExtra("data") ?: return
+                val notification = MmsNotification.parse(data) ?: return
+                from = notification.from.ifBlank { intent.getStringExtra("address").orEmpty() }
+                msg = notification.message(context.getString(R.string.mms_received)) {
+                    Formatter.formatFileSize(context, it)
                 }
-
-                from = intent.getStringExtra("address") ?: ""
-                Log.d(TAG, "from = $from, msg = $msg")
             } else {
                 for (smsMessage in Telephony.Sms.Intents.getMessagesFromIntent(intent)) {
                     from = smsMessage.displayOriginatingAddress
                     msg += smsMessage.messageBody
                 }
-            }
-            Log.d(TAG, "from = $from, msg = $msg")
 
-            //短信指令
-            if (SettingUtils.enableSmsCommand && msg.startsWith("smsf#")) {
-                doSmsCommand(context, from, msg)
-                return
+                // 只允许普通短信触发短信指令
+                if (SettingUtils.enableSmsCommand && msg.startsWith("smsf#")) {
+                    doSmsCommand(context, from, msg)
+                    return
+                }
             }
 
             //总开关
@@ -144,57 +138,4 @@ class SmsReceiver : BroadcastReceiver() {
         val smsCommand = message.substring(5)
         SmsCommandUtils.execute(context, smsCommand)
     }
-
-    private fun handleMmsData(context: Context, data: ByteArray) {
-        try {
-            val mmsClass = Class.forName("android.telephony.gsm.SmsMessage")
-            val method = mmsClass.getDeclaredMethod("createFromPdu", ByteArray::class.java)
-            val pdus = arrayOf(data)
-            val messages = mutableListOf<Any>()
-
-            for (pdu in pdus) {
-                val message = method.invoke(null, pdu)
-                message?.let { messages.add(it) }
-            }
-
-            // 处理 MMS 中的各个部分
-            for (message in messages) {
-                // 获取 MMS 的各个部分
-                val parts = message.javaClass.getMethod("getParts").invoke(message) as? Array<*>
-
-                // 遍历 MMS 的各个部分
-                parts?.forEach { part ->
-                    // 获取部分的内容类型
-                    val contentType = part?.javaClass?.getMethod("getContentType")?.invoke(part) as? String
-
-                    // 处理文本部分
-                    if (contentType?.startsWith("text/plain") == true) {
-                        val text = part.javaClass.getMethod("getData").invoke(part) as? String
-                        // 处理文本信息
-                        if (text != null) {
-                            Log.d(TAG, "Text: $text")
-                            msg += text
-                        }
-                    }
-
-                    // 处理图像部分
-                    if (contentType?.startsWith("image/") == true) {
-                        val imageData = part.javaClass.getMethod("getData").invoke(part) as? ByteArray
-                        // 处理图像信息
-                        if (imageData != null) {
-                            // 在这里你可以保存图像数据或进行其他处理
-                            Log.d(TAG, "Image data received")
-                        }
-                    }
-
-                    // 其他部分的处理可以根据需要继续扩展
-                }
-            }
-
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Log.e(TAG, "handleMmsData: $e")
-        }
-    }
-
 }
