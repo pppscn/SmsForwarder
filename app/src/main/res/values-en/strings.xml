@@ -1260,4 +1260,22 @@
     <string name="start_discovery">Discovery</string>
     <string name="invalid_bluetooth_mac_address">Bluetooth Mac Address is invalid, eg. AA:BB:CC:DD:EE:FF</string>
     <string name="auto_start_redmi"><![CDATA[RedMi: Authorization Management -> Self-Start Management -> Allow Apps to Self-Start]]></string>
+    <string name="wxpusher">WxPusher</string>
+    <string name="wxpusher_app_token">AppToken</string>
+    <string name="wxpusher_app_token_hint">Get the AppToken after creating an app in WxPusher</string>
+    <string name="wxpusher_uids">UIDs</string>
+    <string name="wxpusher_uids_hint">Receiver UIDs, separated by commas</string>
+    <string name="wxpusher_topic_ids">Topic IDs</string>
+    <string name="wxpusher_topic_ids_hint">Receiver topic IDs, separated by commas</string>
+    <string name="wxpusher_recipients_tips">Fill in at least one UID or topic ID; up to 2000 UIDs and 5 topics per message</string>
+    <string name="wxpusher_content_type">Content Type</string>
+    <string name="wxpusher_content_text">Text</string>
+    <string name="wxpusher_content_html">HTML</string>
+    <string name="wxpusher_content_markdown">Markdown</string>
+    <string name="wxpusher_summary_template">Summary template (optional, max 100 chars)</string>
+    <string name="wxpusher_invalid_token">AppToken is required</string>
+    <string name="wxpusher_invalid_recipients">Fill in at least one UID or topic ID</string>
+    <string name="wxpusher_invalid_topic_id">Topic IDs must be numeric</string>
+    <string name="wxpusher_too_many_uids">Up to 2000 UIDs per message</string>
+    <string name="wxpusher_too_many_topics">Up to 5 topic IDs per message</string>
 </resources>
