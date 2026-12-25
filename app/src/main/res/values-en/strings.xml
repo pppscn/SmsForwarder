@@ -205,6 +205,7 @@
     <string name="phone_number">Phone No.</string>
     <string name="call_type">Call Type</string>
     <string name="package_name">PkgName</string>
+    <string name="mms_received">MMS received</string>
     <string name="sms_content">SMS</string>
     <string name="inform_content">Notice</string>
     <string name="multiple_matches">Multiple</string>

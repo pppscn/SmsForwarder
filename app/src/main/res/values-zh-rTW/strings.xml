@@ -206,6 +206,7 @@
     <string name="phone_number">手機號</string>
     <string name="call_type">通話類型</string>
     <string name="package_name">APP包名</string>
+    <string name="mms_received">收到多媒體簡訊</string>
     <string name="sms_content">簡訊內容</string>
     <string name="inform_content">通知內容</string>
     <string name="multiple_matches">多重匹配</string>
