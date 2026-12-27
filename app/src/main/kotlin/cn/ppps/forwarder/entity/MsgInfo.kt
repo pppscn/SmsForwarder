@@ -169,7 +169,7 @@ data class MsgInfo(
         val tagName = tag.removePrefix("{{").removeSuffix("}}")
         //使用 (.+?) 而非 ([^=]+)：正则部分可能包含 "=" 字符（如 (?=...) 正向先行断言），([^=]+) 会提前截断导致标签解析失败
         val tagRegex = "\\{\\{${tagName}###(.+?)===(.*?)\\}\\}".toRegex()
-        tagRegex.findAll(result).forEach {
+        tagRegex.findAll(this).forEach {
             try {
                 Log.d("MsgInfo", "tagRegex: ${it.value}, ${it.groupValues}")
                 val regex = it.groupValues[1]
@@ -177,9 +177,9 @@ data class MsgInfo(
                 val temp = info.replace(regex.toRegex(), replacement)
                 Log.d("MsgInfo", "tagRegex: regex=$regex, replacement=$replacement, temp=$temp")
                 result = when (encoderName) {
-                    "Gson" -> this.replace(it.value, toJsonStr(temp), ignoreCase)
-                    "URLEncoder" -> this.replace(it.value, URLEncoder.encode(temp, "UTF-8"), ignoreCase)
-                    else -> this.replace(it.value, temp, ignoreCase)
+                    "Gson" -> result.replace(it.value, toJsonStr(temp), ignoreCase)
+                    "URLEncoder" -> result.replace(it.value, URLEncoder.encode(temp, "UTF-8"), ignoreCase)
+                    else -> result.replace(it.value, temp, ignoreCase)
                 }
             } catch (e: Exception) {
                 Log.e("MsgInfo", "Failed to replace tagRegex: ${e.message}")
