@@ -1262,4 +1262,22 @@
     <string name="start_discovery">搜索裝置</string>
     <string name="invalid_bluetooth_mac_address">藍牙裝置MAC地址無效，例如：AA:BB:CC:DD:EE:FF</string>
     <string name="auto_start_redmi"><![CDATA[紅米手機：授權管理 -> 自啟動管理 -> 允許應用自啟動]]></string>
+    <string name="wxpusher">WxPusher</string>
+    <string name="wxpusher_app_token">AppToken</string>
+    <string name="wxpusher_app_token_hint">在 WxPusher 後台建立應用後取得 AppToken</string>
+    <string name="wxpusher_uids">UID</string>
+    <string name="wxpusher_uids_hint">接收訊息的 UID，多個用逗號分隔</string>
+    <string name="wxpusher_topic_ids">主題 ID</string>
+    <string name="wxpusher_topic_ids_hint">接收訊息的主題 ID，多個用逗號分隔</string>
+    <string name="wxpusher_recipients_tips">UID 與主題 ID 至少填寫一項；單次最多 2000 個 UID、5 個主題</string>
+    <string name="wxpusher_content_type">訊息類型</string>
+    <string name="wxpusher_content_text">文字</string>
+    <string name="wxpusher_content_html">HTML</string>
+    <string name="wxpusher_content_markdown">Markdown</string>
+    <string name="wxpusher_summary_template">摘要範本（選填，最多 100 字）</string>
+    <string name="wxpusher_invalid_token">AppToken 不能為空</string>
+    <string name="wxpusher_invalid_recipients">UID 和主題 ID 至少填寫一項</string>
+    <string name="wxpusher_invalid_topic_id">主題 ID 必須是數字</string>
+    <string name="wxpusher_too_many_uids">單次最多 2000 個 UID</string>
+    <string name="wxpusher_too_many_topics">單次最多 5 個主題 ID</string>
 </resources>
