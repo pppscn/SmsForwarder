@@ -37,6 +37,7 @@ import cn.ppps.forwarder.service.HttpServerService
 import cn.ppps.forwarder.service.LocationService
 import cn.ppps.forwarder.utils.ACTION_START
 import cn.ppps.forwarder.utils.AppInfo
+import cn.ppps.forwarder.utils.CactusCleaner
 import cn.ppps.forwarder.utils.CactusSave
 import cn.ppps.forwarder.utils.FRONT_CHANNEL_ID
 import cn.ppps.forwarder.utils.FRONT_CHANNEL_NAME
@@ -177,8 +178,13 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
             defaultHandler?.uncaughtException(thread, throwable)
         }
 
+        context = applicationContext
+
+        //Cactus 的 :cactusRemoteService 进程也会执行 Application.onCreate，
+        //该进程只负责守护主进程，不能重复注册广播、传感器、WorkManager，否则后台耗电翻倍且自动任务会重复触发
+        if (!isMainProcess()) return
+
         try {
-            context = applicationContext
             initLibs()
 
             //纯客户端模式
@@ -290,19 +296,17 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
                     setSmallIcon(R.drawable.ic_forwarder)
                     setLargeIcon(R.mipmap.ic_launcher)
                     setPendingIntent(pendingIntent)
-                    //无声音乐
+                    //无声音乐：Cactus 默认 musicEnabled=true 且间隔为0，必须显式关闭，否则未勾选时息屏后仍会循环播放
+                    setMusicEnabled(SettingUtils.enablePlaySilenceMusic)
                     if (SettingUtils.enablePlaySilenceMusic) {
-                        setMusicEnabled(true)
                         setBackgroundMusicEnabled(true)
                         setMusicId(R.raw.silence)
-                        //设置音乐间隔时间，时间间隔越长，越省电
-                        setMusicInterval(SettingUtils.musicInterval.toLong())
+                        //设置音乐间隔时间，时间间隔越长，越省电（设置项单位为秒，Cactus 需要毫秒）
+                        setMusicInterval(SettingUtils.musicInterval * 1000L)
                         isDebug(true)
                     }
-                    //是否可以使用一像素，默认可以使用，只有在android p以下可以使用
-                    if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P && SettingUtils.enableOnePixelActivity) {
-                        setOnePixEnabled(true)
-                    }
+                    //是否可以使用一像素，只有在android p以下可以使用（Cactus 默认开启，必须显式关闭）
+                    setOnePixEnabled(Build.VERSION.SDK_INT < Build.VERSION_CODES.P && SettingUtils.enableOnePixelActivity)
                     //崩溃是否可以重启用户界面
                     setCrashRestartUIEnabled(true)
                     addCallback({
@@ -315,12 +319,31 @@ class App : Application(), CactusCallback, Configuration.Provider by Core {
                         Log.d(TAG, if (it) "SmsForwarder 切换到后台运行" else "SmsForwarder 切换到前台运行")
                     }
                 }
+            } else {
+                //以前启用过 Cactus 时，其定时任务仍会自行复活，必须清理
+                CactusCleaner.stop(this)
             }
 
         } catch (e: Exception) {
             e.printStackTrace()
             Log.e(TAG, "onCreate: $e")
         }
+    }
+
+    /**
+     * 是否主进程；取不到进程名时按主进程处理，避免影响正常功能
+     */
+    private fun isMainProcess(): Boolean {
+        val processName = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            getProcessName()
+        } else {
+            try {
+                File("/proc/self/cmdline").readText().trim { it <= ' ' }
+            } catch (e: Exception) {
+                ""
+            }
+        }
+        return processName.isNullOrEmpty() || processName == packageName
     }
 
     /**

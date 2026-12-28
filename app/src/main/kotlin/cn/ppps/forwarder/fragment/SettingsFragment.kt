@@ -48,6 +48,7 @@ import cn.ppps.forwarder.utils.ACTION_STOP
 import cn.ppps.forwarder.utils.ACTION_UPDATE_NOTIFICATION
 import cn.ppps.forwarder.utils.AppUtils.getAppPackageName
 import cn.ppps.forwarder.utils.BluetoothUtils
+import cn.ppps.forwarder.utils.CactusCleaner
 import cn.ppps.forwarder.utils.CommonUtils
 import cn.ppps.forwarder.utils.DataProvider
 import cn.ppps.forwarder.utils.EVENT_LOAD_APP_LIST
@@ -946,6 +947,7 @@ class SettingsFragment : BaseFragment<FragmentSettingsBinding?>(), View.OnClickL
             layoutCactusOptional.visibility = if (isChecked) View.VISIBLE else View.GONE
             layoutMusicInterval.visibility = if (isChecked && SettingUtils.enablePlaySilenceMusic) View.VISIBLE else View.GONE
             SettingUtils.enableCactus = isChecked
+            if (!isChecked) CactusCleaner.stop(App.context)
             XToastUtils.warning(getString(R.string.need_to_restart))
         }
 
