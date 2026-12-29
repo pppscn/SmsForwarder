@@ -35,15 +35,20 @@ class TelegramUtils private constructor() {
             logId: Long = 0L,
             msgId: Long = 0L
         ) {
-            if (setting.method == "POST") {
-                msgInfo.content = htmlEncode(msgInfo.content)
-                msgInfo.simInfo = htmlEncode(msgInfo.simInfo)
+            //转义只作用于副本，msgInfo 还要原样传给后续发送通道
+            val telegramMsgInfo = if (setting.method == "POST") {
+                msgInfo.copy(
+                    content = escapeForParseMode(msgInfo.content, setting.parseMode),
+                    simInfo = escapeForParseMode(msgInfo.simInfo, setting.parseMode)
+                )
+            } else {
+                msgInfo
             }
 
             val content: String = if (rule != null) {
-                msgInfo.getContentForSend(rule.smsTemplate, rule.regexReplace, rule.title)
+                telegramMsgInfo.getContentForSend(rule.smsTemplate, rule.regexReplace, rule.title)
             } else {
-                msgInfo.getContentForSend(SettingUtils.smsTemplate)
+                telegramMsgInfo.getContentForSend(SettingUtils.smsTemplate)
             }
 
             var requestUrl = if (setting.apiToken.startsWith("http")) {
@@ -151,6 +156,15 @@ class TelegramUtils private constructor() {
 
                 })
 
+        }
+
+        // 按解析模式转义短信内容，避免特殊字符导致发送失败
+        internal fun escapeForParseMode(text: String, parseMode: String): String {
+            return when (parseMode) {
+                "HTML" -> htmlEncode(text)
+                "MarkdownV2" -> text.replace(">", "\\>")
+                else -> text
+            }
         }
 
         private fun htmlEncode(source: String?): String {
